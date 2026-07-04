@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="beanies-restart-button" version="5" xmlns="ModInfo">
+  <Properties>
+    <Name>Beanies Restart Button</Name>
+    <Description>Adds a multiplayer pause-menu control that returns to shell and hosts a fresh lobby with randomized seeds.</Description>
+    <Authors>Beanie</Authors>
+    <EnabledByDefault>1</EnabledByDefault>
+  </Properties>
+  <Dependencies></Dependencies>
+  <References>
+    <Mod id="core" title="LOC_MODULE_CORE_NAME" />
+  </References>
+  <ActionCriteria>
+    <Criteria id="always">
+      <AlwaysMet />
+    </Criteria>
+  </ActionCriteria>
+  <ActionGroups>
+    <ActionGroup id="beanies-restart-button-game" scope="game" criteria="always">
+      <Properties>
+        <LoadOrder>9999</LoadOrder>
+      </Properties>
+      <Actions>
+        <ImportFiles>
+          <Item>ui-next/screens/pause-menu/beanies-restart-injector.js</Item>
+        </ImportFiles>
+        <UIScripts>
+          <Item>ui-next/screens/pause-menu/beanies-restart-injector.js</Item>
+        </UIScripts>
+      </Actions>
+    </ActionGroup>
+    <ActionGroup id="beanies-restart-button-shell" scope="shell" criteria="always">
+      <Properties>
+        <LoadOrder>9999</LoadOrder>
+      </Properties>
+      <Actions>
+        <ImportFiles>
+          <Item>ui/shell/beanies-reopen-lobby.js</Item>
+        </ImportFiles>
+        <UIScripts>
+          <Item>ui/shell/beanies-reopen-lobby.js</Item>
+        </UIScripts>
+      </Actions>
+    </ActionGroup>
+  </ActionGroups>
+</Mod>
